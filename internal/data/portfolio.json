@@ -1,0 +1,287 @@
+{
+  "version": "1.0.0",
+  "name": "Atharva Verma",
+  "tagline": "Software engineer and builder",
+  "bio": "I am a product-first developer. What that means is in order for me to commit to a project, it needs to have some kind of inherent coolness.\n\nBeyond the tech side of things, I love and advocate for good public transport. I think for any city, public transport and infra is crucial. My other interests are modern cinema, hip-hop and electronic music.",
+  "whatImUpTo": "Building: Working on two side-projects: AudioRAG and trackmebaby.\n\nLearning: Experimenting with Electrobun. Apart from this, I am also a third-year student at MITS Gwalior studying AI and Robotics.\n\nUpdated: Mar 11, 2026",
+  "techStack": ["RAG", "Python", "Next.js", "TypeScript"],
+  "ascii": "\n                                                                              \n                                                                              \n                 ___      ,---,                                                \n               ,--.'|_  ,--.' |                                                \n               |  | :,' |  |  :                 __  ,-.                        \n               :  : ' : :  :  :               ,' ,'/ /|    .---.              \n    ,--.--.  .;__,'  /  :  |  |,--.  ,--.--.  '  | |' |  /.  ./|   ,--.--.    \n   /       \\ |  |   |   |  :  '   | /       \\ |  |   ,'.-' . ' |  /       \\   \n  .--.  .-. |:__,'| :   |  |   /' :.--.  .-. |'  :  / /___/ \\: | .--.  .-. |  \n   \\__\\/: . .  '  : |__ '  :  | | | \\__\\/: . .|  | '  .   \\  ' .  \\__\\/: . .  \n   ,\" .--.; |  |  | '.'||  |  ' | : ,\" .--.; |;  : |   \\   \\   '  ,\" .--.; |  \n  /  /  ,.  |  ;  :    ;|  :  :_:,'/  /  ,.  ||  , ;    \\   \\    /  /  ,.  |  \n ;  :   .'   \\ |  ,   / |  | ,'   ;  :   .'   \\---'      \\   \\ |;  :   .'   \\ \n |  ,     .-./  ---`-'  `--''     |  ,     .-./           '---' |  ,     .-./ \n  `--`---'                         `--`---'                      `--`---'     \n",
+  "projects": [
+    {
+      "id": "samvaad",
+      "name": "Samvaad",
+      "description": "Voice-first learning/information-gathering platform. Allows users to upload their docs and have text or voice conversations with them.",
+      "year": "Sep 2025",
+      "links": [
+        {"type": "repo", "url": "https://github.com/atharva-again/samvaad"},
+        {"type": "demo", "url": "https://www.samvaad.live"}
+      ],
+      "tech": ["ASR", "TTS", "RAG", "Python", "Next.js", "TypeScript"],
+      "tags": ["ASR", "TTS", "RAG", "Python", "Next.js", "TypeScript"],
+      "status": "active",
+      "featured": true,
+      "stars": 128,
+      "problemStatement": "Even after reading and uploading documents to LLMs, some topics don't click. People often rely on friends or peers who can explain via voice dialogues in their native language, but that support isn't always available and traditional search doesn't fill the gap.",
+      "solution": "Samvaad is a full-stack RAG platform that turns static documents into interactive, dialogue-driven learning experiences. It combines vector retrieval with ultra-low-latency WebRTC voice conversations so you can talk to your knowledge.",
+      "architecture": "Backend: FastAPI, PostgreSQL (Supabase) with pgvector, Pipecat + Daily for voice, Groq/Voyage AI/Deepgram for LLM + STT/TTS. Frontend: Next.js App Router with Tailwind, shadcn/ui, Framer Motion, Supabase auth. Key components include document ingestion (PDF, Docx, images via OCR), content-addressable deduplication, real-time voice mode, and verified citations.",
+      "problemsFaced": "Pushing for top-notch UX introduced bugs to clean up. Integrating voice and text modes with Pipecat was challenging. Managing context and conversations was also difficult.",
+      "learnings": "Built and deployed an async FastAPI backend, integrated Pipecat and Daily for real-time interactions, implemented pgvector similarity search, developed a modern Next.js app with Supabase auth, and optimized low-latency voice conversations with verified citations.",
+      "futureVision": "Immediate plans: add more languages and dialects, improve retrieval accuracy, and add collaborative document conversations. Long-term: expand to Android/iOS apps and add cross-chat memory so agents learn how you learn."
+    },
+    {
+      "id": "trackmebaby",
+      "name": "trackmebaby",
+      "description": "A background desktop app that watches your projects folder and keeps track of what you're working on. Ask AI questions about your work history.",
+      "year": "Mar 2026",
+      "links": [
+        {"type": "repo", "url": "https://github.com/Feynmunh/trackmebaby"}
+      ],
+      "tech": ["Electrobun", "Bun", "Vite", "TypeScript"],
+      "tags": ["Electrobun", "Bun", "Vite", "TypeScript"],
+      "status": "active",
+      "featured": true,
+      "stars": 56,
+      "problemStatement": "Juggling multiple side projects makes context easy to lose. Time tracking tools are manual and don't capture what you actually worked on.",
+      "solution": "trackmebaby runs as a silent tray daemon that watches your filesystem, polls git status, and builds a full activity context so you can ask AI questions about your work history.",
+      "architecture": "Backend: Electrobun + Bun with SQLite (WAL, UUIDv7), Parcel watcher with fs.watch fallback, git tracking via Bun.$. Frontend: React 19 + Vite with Tailwind, tab dashboard and resizable AI sidebar. AI: Groq API via fetch, automatic context assembly and Warden analysis.",
+      "problemsFaced": "Parcel watcher WASM issues required a graceful fs.watch fallback. Balancing real-time watching with low CPU needed careful debouncing and filtering. Context assembly had to be relevant without exposing sensitive data. Linux desktop integration has limitations for dialogs and gestures.",
+      "learnings": "Built cross-platform desktop apps with Electrobun/Bun, implemented efficient file watching with .gitignore-aware debouncing, created typed RPC bridges, designed local-first architectures with SQLite, and integrated AI with zero vendor lock-in.",
+      "futureVision": "Short term: prepare and release a public beta. Long term: mobile companion apps, team-based collaboration, and ML models for predictive coding assistance."
+    },
+    {
+      "id": "indic-asr",
+      "name": "Indic ASR Quantized",
+      "description": "Quantized Indic ASR for multiple Indic languages. INT8 quantization for efficient CPU inference.",
+      "year": "Dec 2025",
+      "links": [
+        {"type": "repo", "url": "https://github.com/atharva-again/indic-asr-onnx"},
+        {"type": "huggingface", "url": "https://huggingface.co/atharva-again/indic-conformer-600m-quantized"},
+        {"type": "pypi", "url": "https://pypi.org/project/indic-asr-onnx/"}
+      ],
+      "tech": ["Python", "ONNX", "ASR"],
+      "tags": ["Python", "ONNX", "ASR"],
+      "status": "archived",
+      "featured": false,
+      "stars": 43,
+      "problemStatement": "Indic ASR models are large and GPU-heavy, making real-time inference on CPU-only devices impractical.",
+      "solution": "Performed INT8 post-training quantization on the AI4Bharat IndicConformer model to reduce size by 4x and improve CPU inference speed.",
+      "architecture": "Quantization process: model selection (IndicConformer-600M), calibration dataset generation, INT8 quantization using ONNX Runtime tools, WER/CER evaluation, and packaging as a Python package. Supports 22 Indic languages.",
+      "problemsFaced": "Balancing accuracy loss with size reduction required careful calibration. Ensuring ONNX Runtime compatibility across CPU/GPU setups was tricky. Benchmarking ASR across 22 languages required careful evaluation.",
+      "learnings": "Performed post-training quantization on large speech models, optimized inference with ONNX Runtime, benchmarked WER/CER, built reproducible experiments in notebooks, and packaged optimized models for distribution.",
+      "futureVision": "Archived and no plans for further work."
+    },
+    {
+      "id": "audiorag",
+      "name": "AudioRAG",
+      "description": "Provider-agnostic RAG pipeline for audio content. Transcribe, chunk, embed, and search audio from local files.",
+      "year": "Feb 2026",
+      "links": [
+        {"type": "repo", "url": "https://github.com/atharva-again/AudioRAG"}
+      ],
+      "tech": ["Python", "ASR", "RAG"],
+      "tags": ["Python", "ASR", "RAG"],
+      "status": "active",
+      "featured": true,
+      "stars": 87,
+      "problemStatement": "Audio content is rich but hard to index and query. Transcription services are fragmented and traditional RAG pipelines focus on text.",
+      "solution": "AudioRAG is a provider-agnostic pipeline that handles transcription, chunking, embedding, and search for audio content in a unified architecture.",
+      "architecture": "Pipeline stages: ingest, split, transcribe, chunk, embed, store. Provider support: Whisper/Deepgram/AssemblyAI/Groq, OpenAI/Voyage/Cohere, OpenAI/Anthropic/Gemini, and vector stores like ChromaDB/Pinecone/Weaviate/Supabase. Reliability features include budget governors, resumable processing via SQLite state, atomic verification, and graceful exit.",
+      "problemsFaced": "Provider fragmentation with differing APIs and rate limits, audio processing complexity with large files and formats, and state management to avoid reprocessing across runs.",
+      "learnings": "Designed provider-agnostic interfaces, managed async audio pipelines with proper cleanup, implemented budget governors, built CLI tooling with partial-failure handling, and used Pydantic settings for type-safe configs.",
+      "futureVision": "Short-term: public beta release. Long-term: web interface, video file support, and advanced topic-based chunking strategies."
+    },
+    {
+      "id": "markdawn",
+      "name": "Markdawn",
+      "description": "A collaborative note-taking application with real-time editing capabilities.",
+      "year": "Feb 2026",
+      "links": [
+        {"type": "repo", "url": "https://github.com/atharva-again/Markdawn"}
+      ],
+      "tech": ["React.js", "Hono", "Yjs", "TypeScript"],
+      "tags": ["React.js", "Hono", "Yjs", "TypeScript"],
+      "status": "active",
+      "featured": true,
+      "stars": 61,
+      "problemStatement": "Obsidian's file-over-app philosophy is great, but sharing notes via simple links and real-time collaboration is missing. Many tools either lack collaboration or require surrendering data to cloud services.",
+      "solution": "Markdawn combines real-time collaborative editing with the privacy and control of self-hosting, built with a clean monorepo structure.",
+      "architecture": "Monorepo with API (Hono), web frontend (React + Vite), shared utilities, and collaboration server (Hocuspocus). Backend uses PostgreSQL with Drizzle and Better Auth OAuth. Frontend uses Tailwind v4, Mantine, BlockNote editor, and React Query. Collaboration uses Yjs over WebSocket.",
+      "problemsFaced": "CRDT synchronization required deep Yjs understanding, monorepo dependency/build complexity, and implementing multi-provider OAuth securely.",
+      "learnings": "Implemented CRDT-based real-time collaboration, structured monorepos cleanly, built OAuth flows, designed REST APIs with Hono, and managed complex frontend state with React Query.",
+      "futureVision": "Short-term: richer editing features, offline mode, and workspace templates. Long-term: mobile apps, AI-powered summaries/search, and advanced collaboration features like comments and version history."
+    },
+    {
+      "id": "url-detox",
+      "name": "URL Detox",
+      "description": "Browser extension that cleans URLs by removing tracking parameters and unshortens link shorteners.",
+      "year": "Nov 2025",
+      "links": [
+        {"type": "repo", "url": "https://github.com/atharva-again/url-detox"}
+      ],
+      "tech": ["TypeScript", "Vite", "HTML", "CSS"],
+      "tags": ["TypeScript", "Vite", "HTML", "CSS"],
+      "status": "archived",
+      "featured": false,
+      "stars": 73,
+      "problemStatement": "URLs are cluttered with tracking parameters and shorteners that harm privacy and readability.",
+      "solution": "A browser extension that cleans URLs locally, removes tracking parameters, and unshortens links without sending data to external servers.",
+      "architecture": "Background service worker for URL interception, loader popup for unshortening progress, and utilities for cleaning rules and shortener domains. Uses ClearURLs rules, provider-specific regex patterns, and DNR rules for automatic interception.",
+      "problemsFaced": "Keeping rules and shortener lists updated, handling browser API differences, and optimizing performance to avoid page load impact.",
+      "learnings": "Built modern web extensions, implemented DNR rules, managed extension state across sessions, built privacy-first apps with zero telemetry, and tested across browsers with Playwright.",
+      "futureVision": "Archived and no further updates planned, though it remains functional and in daily use."
+    },
+    {
+      "id": "coodle",
+      "name": "Coodle",
+      "description": "Moodle deadline notification bot that checks for upcoming assignments and sends notifications via Telegram.",
+      "year": "Jan 2026",
+      "links": [
+        {"type": "repo", "url": "https://github.com/atharva-again/coodle"}
+      ],
+      "tech": ["Python", "FastAPI", "HTML", "JavaScript"],
+      "tags": ["Python", "FastAPI", "HTML", "JavaScript"],
+      "status": "active",
+      "featured": false,
+      "stars": 22,
+      "problemStatement": "Students juggle multiple Moodle instances and miss deadlines because checking every platform daily is tedious.",
+      "solution": "A Python bot that polls Moodle courses for upcoming deadlines and sends instant Telegram notifications.",
+      "architecture": "Three-service architecture: FastAPI API, worker for polling/deadline checks, and Telegram bot. Uses UV for dependencies and APScheduler for periodic checks. Supports multi-course and multi-instance setups.",
+      "problemsFaced": "Moodle API rate limits and auth requirements, accurate timezone handling, and reliable multi-process management in production.",
+      "learnings": "Integrated Moodle web services, built reliable background workers with APScheduler, managed multi-process apps, and built Telegram bot workflows.",
+      "futureVision": "Deploy it to a server for continuous operation and scale as needed."
+    },
+    {
+      "id": "q",
+      "name": "q",
+      "description": "For people that like terminals over browsers. A minimalist, aesthetic, and cross-platform terminal tool to query LLMs.",
+      "year": "Nov 2025",
+      "links": [
+        {"type": "repo", "url": "https://github.com/atharva-again/q"}
+      ],
+      "tech": ["Go", "Bash", "Powershell"],
+      "tags": ["Go", "Bash", "Powershell"],
+      "status": "active",
+      "featured": true,
+      "stars": 304,
+      "problemStatement": "Quick LLM queries broke flow because opening a browser and waiting for it to load is slow and distracting.",
+      "solution": "q is a minimal terminal tool to query LLMs quickly, built to be fast and cross-platform.",
+      "architecture": "Built in Go to ship as a single binary with low friction installs. Uses Go tooling and scripts for release automation and cross-platform support.",
+      "problemsFaced": "Learning Go, GoReleaser, Bash, and Powershell from scratch; fixing script syntax and logic errors; improving latency and making opinionated features.",
+      "learnings": "Moved from a Bash prototype to Go for better terminal UX. Learned Go, Bash, Powershell, GoReleaser, and automated GitHub releases.",
+      "futureVision": "Immediate plans: more providers/models and streaming responses. Long-term: interactive back-and-forth queries and conversation history."
+    },
+    {
+      "id": "alertship",
+      "name": "AlertShip",
+      "description": "A super app for neighborhoods to get notified about upcoming outages and emergencies.",
+      "year": "Jun 2025",
+      "links": [
+        {"type": "repo", "url": "https://github.com/atharva-again/alertship"},
+        {"type": "demo", "url": "https://alertship.vercel.app/"}
+      ],
+      "tech": ["Next.js", "TypeScript"],
+      "tags": ["Next.js", "TypeScript"],
+      "status": "archived",
+      "featured": false,
+      "stars": 15,
+      "problemStatement": "Residents are often uninformed about electricity and water outages and need a reliable way to check real-time outages and alerts. A single community app should surface outage info, AQI, and neighborhood notifications.",
+      "solution": "Started as a crowdsourced outage reporting platform and later pivoted to a community super app for outage and neighborhood information. An early AQI integration using CPCB data was scrapped due to time constraints.",
+      "architecture": "Frontend in React/Next.js, backend with Firebase for auth and real-time data, Vercel hosting, Google Maps for location detection, and Nominatim for reverse geocoding.",
+      "problemsFaced": "Pivoting from crowdsourced reporting to a super app, and experimenting with AQI integration that had to be dropped due to time constraints.",
+      "learnings": "First real web dev project, designed in Figma, and built with React, Next.js, and Firebase.",
+      "futureVision": "Archived for now, but would like to return and build a full-fledged community super app."
+    },
+    {
+      "id": "portfolio",
+      "name": "Portfolio",
+      "description": "I have tried to keep the design minimalistic with keeping user experience in mind, however subtle.",
+      "year": "Nov 2025",
+      "links": [
+        {"type": "repo", "url": "https://github.com/atharva-again/portfolio"},
+        {"type": "demo", "url": "https://atharvaverma.dev/"}
+      ],
+      "tech": ["Next.js", "TypeScript"],
+      "tags": ["Next.js", "TypeScript"],
+      "status": "active",
+      "featured": false,
+      "stars": 210,
+      "problemStatement": "Wanted a portfolio that reflects a minimalist, utilitarian style where content speaks louder than decoration and avoids mismatched aesthetics.",
+      "solution": "A text-forward portfolio that prioritizes UX and content, using a simple palette while leaving room to experiment with theming later.",
+      "architecture": "Next.js App Router with reusable React components, Tailwind typography for prose, MDX for rich content, and Vercel hosting with static generation.",
+      "problemsFaced": "No problems faced so far.",
+      "learnings": "Worked with MDX format for the first time.",
+      "futureVision": "Consider adding illustrations and visual elements later, and possibly allow visitors to pick a theme."
+    },
+    {
+      "id": "fsemend",
+      "name": "fsemend",
+      "description": "Collaborative platform for students to share presentations, lab reports, and project reports.",
+      "year": "Feb 2026",
+      "links": [
+        {"type": "repo", "url": "https://github.com/atharva-again/fproficiency"},
+        {"type": "demo", "url": "https://fsemend.vercel.app"}
+      ],
+      "tech": ["Next.js", "TypeScript", "CSS", "Bun"],
+      "tags": ["Next.js", "TypeScript", "CSS", "Bun"],
+      "status": "active",
+      "featured": false,
+      "stars": 9,
+      "problemStatement": "Semester-end resources are scattered across drives, emails, and messaging apps, making it hard for students to find what they need in time.",
+      "solution": "A centralized platform where students can share, search, and organize academic materials for semester exams.",
+      "architecture": "Simple Next.js app with App Router deployed on Vercel, using basic fuzzy search. Data storage is still an open decision.",
+      "problemsFaced": "Avoiding situations where two students might download the same resource and get flagged for cheating was the biggest hurdle.",
+      "learnings": "No major new technical learnings, but solved the cheating-risk hurdle effectively.",
+      "futureVision": "Launch in the institute and figure out how to handle gigabytes of resources without incurring high costs."
+    }
+  ],
+  "blogs": [
+    {
+      "slug": "cpcb-aqi-api",
+      "title": "CPCB's AQI API: Everything You Need To Know",
+      "description": "Central Pollution Control Board (CPCB) provides a free API to access real-time AQI data from various stations across India. This guide explains how to use it.",
+      "date": "Sep 2025",
+      "tags": ["Tech"],
+      "links": [
+        {"type": "medium", "url": "https://medium.com/@atharva-again/cpcbs-aqi-api-everything-you-need-to-know-41f5eff85c5a"}
+      ],
+      "featured": true,
+      "content": "I needed the latest AQI data for a project and found CPCB's free API with hourly AQI updates across India.\n\nStep 1: Getting the API key\nRegister on data.gov.in, find the CPCB AQI listing, and obtain your API key.\n\nStep 2: Understanding the data\nThe dataset includes Country, State, City, Station, Last Update, Latitude, Longitude, Pollutant Id, and pollutant min/max/avg. These columns map to API filters.\n\nKey notes\n- Station is the reporting station name.\n- Latitude/Longitude are station coordinates.\n- Last Update is the latest report time.\n- Pollutant Id is the pollutant (PM2.5, PM10, CO, etc.).\n- Avg/Max/Min are AQI sub-indices, not concentration units.\n\nHow CPCB calculates AQI\nAQI requires at least three pollutants, one of which must be PM2.5 or PM10. Calculate sub-index for each pollutant, select the maximum as AQI, and the max pollutant becomes the dominant pollutant. CPCB uses PM2.5, PM10, NO2, SO2, CO, O3, NH3, Pb. O3 and CO use 8-hour averages; others use 24-hour averages.\n\nHow to work with the API\n- To find AQI for a station: filter by station name and calculate the max pollutant avg across that station.\n- To find AQI for a city: list stations in the city, calculate AQI for each, then take the max station AQI as city AQI.\n- To find AQI near a user: determine user location, list city stations, compute nearest station using Haversine, then use that station's AQI.\n\nConclusion\nAssume rate limits even if not specified and cache results since updates are hourly.\n\nFootnotes\n- CPCB AQI Calculator sheet: https://cpcb.nic.in/upload/national-air-quality-index/AQI-Calculator.xls\n- CPCB AQI site: https://airquality.cpcb.gov.in/AQI_India/\n- National Air Quality Index info: https://cpcb.nic.in/National-Air-Quality-Index/"
+    },
+    {
+      "slug": "coding-with-nothing",
+      "title": "how i code as a broke ass college student with i5 10gen and 8gb ram in 2026",
+      "description": "8 gigs of ram might sound fine, but when you have vs code and a next js server and a browser running, it feels slower than anything. Here's how I push out polished software with limited resources.",
+      "date": "Mar 2026",
+      "tags": ["Tech", "Workflow"],
+      "links": [
+        {"type": "medium", "url": "https://medium.com/@atharva-again/how-i-code-as-a-broke-ass-college-student-with-i5-10gen-and-8gb-ram-in-2026-2e4f2a6eaa0b"}
+      ],
+      "featured": true,
+      "content": "8 gigs of RAM might sound fine, but VS Code, a Next.js server, and a browser can kill the experience. Here's the setup I use to ship polished software with limited resources.\n\n1. GitHub Copilot\nLLMs are not optional anymore. If you're skipping them for code purity, you're missing out. Students get free access through GitHub Student Pack.\n\n2. OpenCode (TUI)\nRuns in the terminal with low RAM usage. Supports multiple providers, so I can use ChatGPT Go, antigravity, and GitHub Copilot in one place. I use the oh-my-opencode plugin for specialized agents and workflows.\n\n3. Helix\nA modal editor like Vim, but with built-in functionality and minimal config. It keeps things simple and fast.\n\n4. Zed\nRust-based editor that's lighter than VS Code. I use it for quick edits when Helix would slow me down.\n\n5. Antigravity\nI use it only for free Opus compute. When I run it, I close my browser to avoid system slowdown.\n\nSwitching to terminal-first tools has made me a better dev since moving to Linux. I plan to write more about that later."
+    }
+  ],
+  "skills": [
+    {"name": "TypeScript", "level": 4, "category": "Frontend"},
+    {"name": "React", "level": 4, "category": "Frontend"},
+    {"name": "Next.js", "level": 4, "category": "Frontend"},
+    {"name": "Python", "level": 4, "category": "Backend"},
+    {"name": "Go", "level": 3, "category": "Backend"},
+    {"name": "FastAPI", "level": 3, "category": "Backend"},
+    {"name": "Hono", "level": 3, "category": "Backend"},
+    {"name": "PostgreSQL", "level": 3, "category": "Backend"},
+    {"name": "RAG", "level": 3, "category": "AI"},
+    {"name": "ASR", "level": 3, "category": "AI"},
+    {"name": "Docker", "level": 3, "category": "DevOps"},
+    {"name": "Bun", "level": 4, "category": "Tooling"},
+    {"name": "Linux", "level": 3, "category": "Tooling"},
+    {"name": "AWS", "level": 2, "category": "Cloud"}
+  ],
+  "bio": "I am a product-first developer. What that means is in order for me to commit to a project, it needs to have some kind of inherent coolness.\n\nBeyond the tech side of things, I love and advocate for good public transport. I think for any city, public transport and infra is crucial. My other interests are modern cinema, hip-hop and electronic music.",
+  "social": {
+    "github": "https://github.com/atharva-again",
+    "linkedin": "https://www.linkedin.com/in/atharva-again",
+    "x": "https://x.com/atharva_again",
+    "medium": "https://medium.com/@atharva-again",
+    "email": "atharva.verma18@gmail.com"
+  }
+}

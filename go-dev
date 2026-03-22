@@ -1,0 +1,54 @@
+#!/bin/bash
+set -e
+
+# Go dev: live-reload for the portfolio TUI.
+# Watches .go and .json files, rebuilds and relaunches on change.
+# Requires inotify-tools (sudo apt install inotify-tools on Debian/Ubuntu).
+
+WATCH_DIRS=(
+    "cmd"
+    "internal"
+)
+
+BUILD_CMD="go build -o .dev/portfolio ./cmd/portfolio"
+RUN_CMD=".dev/portfolio"
+
+PID_FILE=".dev/pid"
+
+banner() {
+    echo -e "\033[1;36m[go-dev]\033[0m $*"
+}
+
+cleanup() {
+    banner "shutting down..."
+    if [ -f "$PID_FILE" ]; then
+        kill "$(cat "$PID_FILE")" 2>/dev/null || true
+        rm -f "$PID_FILE"
+    fi
+    rm -rf .dev
+    exit 0
+}
+
+trap cleanup SIGINT SIGTERM EXIT
+
+mkdir -p .dev
+
+banner "building..."
+eval "$BUILD_CMD"
+banner "starting TUI... (edit any .go or .json file to rebuild)"
+
+eval "$RUN_CMD" &
+echo $! > "$PID_FILE"
+
+banner "watching for changes..."
+inotifywait -q -r -e modify -e create -e rename \
+    --include '\.(go|json)$' \
+    "${WATCH_DIRS[@]}" | while read -r _ _ _; do
+    banner "change detected, rebuilding..."
+    if [ -f "$PID_FILE" ]; then
+        kill "$(cat "$PID_FILE")" 2>/dev/null || true
+        rm -f "$PID_FILE"
+    fi
+    eval "$BUILD_CMD" && banner "restarting..." && eval "$RUN_CMD" &
+    echo $! > "$PID_FILE"
+done

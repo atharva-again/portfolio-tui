@@ -1,0 +1,21 @@
+# Binaries
+dist/
+portfolio
+portfolio.exe
+*.exe
+.dev/
+
+# Go
+*.test
+coverage.out
+build-errors.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
